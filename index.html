@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Listino Chiaro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="Ti dico dove paghi troppo i fornitori. Mandi i listini, ricevi un foglio chiaro.">
+<meta name="theme-color" content="#FCFDFB">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="preload" href="sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<script src="dati.js" defer></script>
+<script src="pagina.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<p class="avviso" id="bozza" hidden>Bozza: mancano i dati di chi risponde, quindi l'invio non è attivo.</p>
+<header><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path fill="#FCFDFB" d="M11 11h20v4H11zM11 25h16v4H11z"/><path fill="#FFE92E" d="M11 18h12v4H11z"/></svg>Listino Chiaro</header>
+<main id="contenuto" tabindex="-1">
+<section id="apri"><div class="in"><div>
+<h1>Ti dico dove <mark>paghi troppo</mark> i&nbsp;fornitori</h1>
+<p>Mi mandi i listini come li ricevi. Ricevi un foglio che dice chi costa meno, cosa è aumentato e cosa riordinare.</p>
+<a class="btn" href="#modulo">Chiedi un contatto</a></div>
+<div class="foglio"><table aria-label="Esempio di foglio"><thead><tr><th scope="col">Paghi troppo</th><th scope="col">Al mese</th></tr></thead><tbody>
+<tr><th scope="row">Schiuma 750 ml</th><td>24,75 €</td></tr><tr><th scope="row">Colla 310 ml</th><td>12,36 €</td></tr><tr><th scope="row">Altri 13 articoli</th><td>39,86 €</td></tr><tr class="tot"><th scope="row">In tutto</th><td>76,97 €</td></tr></tbody></table>
+<p>Negozio e prezzi di esempio</p></div></div></section>
+
+<section id="come"><div class="in"><h2>Come funziona</h2><ol>
+<li><h3>Mandi i file</h3><p>Listini in PDF o Excel, giacenze e vendite per prodotto. Senza i dati dei tuoi clienti.</p></li>
+<li><h3>Confronto gli articoli</h3><p>Uno per uno, a parità di pezzi per confezione. Se un prezzo è dubbio, lo segnalo.</p></li>
+<li><h3>Ricevi il foglio</h3><p>Un file Excel già pronto. Da chi comprare lo decidi sempre tu.</p></li></ol></div></section>
+<section id="chi"><div class="in"><div><h2>Ha senso se hai tutte e tre</h2><ul><li>Rivendi marchi di altri</li><li>Trovi lo stesso articolo da almeno 2 fornitori</li><li>Compri merce per almeno 3.000 € al mese</li></ul></div>
+<div><h2>Cosa non faccio</h2><ul class="no"><li>Non compro e non mando ordini al posto tuo</li><li>Non gestisco pagamenti</li><li>Non mostro i tuoi listini ad altri negozi</li></ul></div></div></section>
+
+<section id="modulo"><div class="in"><h2>Chiedi un contatto</h2><p>Compila, controlla il messaggio e invialo tu. La pagina non salva niente.</p>
+<form id="f" method="post" action="#modulo" novalidate>
+<noscript><p>Per preparare il messaggio serve JavaScript. Puoi scrivermi direttamente su Instagram.</p></noscript>
+<div><label>Nome del negozio<input type="text" id="negozio" required maxlength="80" autocomplete="organization" aria-describedby="e-negozio"></label><span class="err" id="e-negozio"></span></div>
+<div><label>Cosa vendi<input type="text" id="vendi" required maxlength="120" placeholder="Per esempio ferramenta" aria-describedby="e-vendi"></label><span class="err" id="e-vendi"></span></div>
+<div class="due"><div><label>Quanti fornitori hai<select id="fornitori" required aria-describedby="e-fornitori"><option value="">Scegli</option><option>1</option><option>2 o 3</option><option>Da 4 a 10</option><option>Più di 10</option></select></label><span class="err" id="e-fornitori"></span></div>
+<div><label>Merce comprata al mese<select id="acquisti" required aria-describedby="e-acquisti"><option value="">Scegli</option><option>Meno di 3.000 €</option><option>Da 3.000 a 10.000 €</option><option>Più di 10.000 €</option><option>Non lo so</option></select></label><span class="err" id="e-acquisti"></span></div></div>
+<div><label>Come ti rispondo <span>(email o telefono)</span><input type="text" id="contatto" required maxlength="100" aria-describedby="e-contatto"></label><span class="err" id="e-contatto"></span></div>
+<label class="ok"><input type="checkbox" id="futuro"><span class="nota">Puoi scrivermi anche in futuro con proposte su Listino Chiaro. Facoltativo: lo revochi quando vuoi.</span></label>
+<div id="esito" role="status"></div>
+<button class="btn" type="submit" id="prepara" disabled>Prepara il messaggio</button>
+<small>Prima di inviare leggi <a href="#privacy">come uso i tuoi dati</a>.</small>
+<div id="pronto" hidden tabindex="-1" role="group" aria-labelledby="tm"><h3 id="tm">Il tuo messaggio</h3><pre id="testo"></pre><div class="azioni" id="azioni"></div><p id="stato" role="status"></p></div>
+</form></div></section>
+
+<section id="privacy"><div class="in"><h2>Come uso i tuoi dati</h2><dl>
+<dt>Chi li tratta</dt><dd id="titolare"><span class="manca">Da completare prima di andare online: nome e contatto di chi tratta i dati.</span></dd>
+<dt>Quali e perché</dt><dd>Quelli che scrivi nel messaggio, solo per risponderti e capire se il confronto ti serve (art. 6, par. 1, lett. b del GDPR). Per proposte successive solo con il tuo consenso (lett. a).</dd>
+<dt>Per quanto tempo</dt><dd>Sei mesi dall'ultimo contatto, poi li cancello. I listini li cancello quando hai finito il confronto.</dd>
+<dt>A chi arrivano</dt><dd>Solo al servizio di posta o di messaggi che usi per scrivermi. Non li vendo e non li passo ad altri. Chi ospita la pagina può registrare per sicurezza l'indirizzo IP di chi la visita.</dd>
+<dt>I tuoi diritti</dt><dd>Puoi chiedere di vederli, correggerli, cancellarli, limitarne o contestarne l'uso, riceverne una copia e revocare il consenso. Puoi anche fare reclamo al <a href="https://www.garanteprivacy.it/" rel="noopener">Garante privacy</a>.</dd></dl></div></section>
+</main>
+<footer><div class="in">Listino Chiaro, nato da SempliceTech. Servizio in prova.</div></footer>
+</body>
+</html>

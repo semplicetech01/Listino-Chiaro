@@ -1,0 +1,52 @@
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:400;font-display:swap;src:url(sans-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:600;font-display:swap;src:url(sans-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:700;font-display:swap;src:url(sans-700.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url(mono-600.woff2) format("woff2")}
+/* Carta a righe verdi, inchiostro scuro, giallo solo dove devi guardare. Un'unica veste, chiara. */
+:root{color-scheme:light;--carta:#FCFDFB;--riga:#D9EEDF;--ink:#10251C;--soft:#3A5547;--verde:#0E3B2A;--giallo:#FFE92E;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--carta);color:var(--ink);font:400 18px/1.5 "IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+section,footer{padding:clamp(40px,7vw,80px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(28px,4vw,38px)}h3{margin:0;font-size:21px;line-height:1.25}p{margin:0;max-width:62ch}
+mark{white-space:nowrap;background:var(--giallo);color:inherit;padding:0 .15em;border-radius:4px 12px 6px 10px}a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:6px;background:var(--verde);color:#fff;font-family:inherit;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn.b{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+header{display:flex;align-items:center;gap:12px;padding:16px max(5vw,16px,calc(50% - 540px));font-weight:700;font-size:20px}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--verde);flex:none}
+#apri .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}#apri{padding-top:24px}
+#apri .in>div:first-child p{margin:20px 0 28px;font-size:20px}
+.foglio{background:repeating-linear-gradient(var(--riga) 0 48px,#fff 48px 96px);box-shadow:0 0 0 1px #B9CDC0,0 14px 30px -18px #10251c80;font:400 16px/48px var(--mono)}
+.foglio table{width:100%;border-collapse:collapse}.foglio th,.foglio td{height:48px;padding:0 18px;text-align:left;font-weight:400;white-space:nowrap}.foglio td{text-align:right}
+.foglio thead th{font-weight:600;font-size:14px}.foglio thead th:last-child{text-align:right}.foglio .tot>*{background:var(--giallo);font-weight:600}
+.foglio p{padding:0 18px;font-size:14px;color:var(--soft);max-width:none}
+@media(max-width:760px){#apri .in{grid-template-columns:minmax(0,1fr)}.foglio{font-size:14px}.foglio th,.foglio td,.foglio p{padding-inline:12px}}
+
+
+#come{background:var(--riga)}#come ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}#come li{border-top:3px solid var(--ink);padding-top:16px}#come li p{margin-top:6px}
+@media(max-width:760px){#come ol{grid-template-columns:minmax(0,1fr);gap:24px}}
+#chi .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}#chi ul{margin:20px 0 0;padding:0;list-style:none}#chi li{padding:14px 0 14px 34px;border-top:1px solid #B9CDC0;position:relative}
+#chi li::before{content:"";position:absolute;left:4px;top:19px;width:9px;height:15px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(42deg)}#chi .no li::before{width:14px;height:0;top:28px;border-width:0 0 3px;transform:none}
+@media(max-width:760px){#chi .in{grid-template-columns:minmax(0,1fr)}}
+
+
+#modulo{background:var(--verde);color:#fff}#modulo .in{max-width:760px}#modulo .in>p{margin:14px 0 28px}
+form{background:var(--carta);color:var(--ink);padding:clamp(20px,4vw,36px);border-radius:8px;display:grid;gap:20px}
+label,legend{font-weight:600}label span{font-weight:400;color:var(--soft)}
+input[type=text],select{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 14px;border:1.5px solid #6B8375;border-radius:6px;background:#fff;color:var(--ink);font-family:inherit;font-weight:400;font-size:18px;line-height:1.3}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:600px){.due{grid-template-columns:minmax(0,1fr)}}
+.ok{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-weight:400;cursor:pointer}.ok input{width:24px;height:24px;margin:2px 0;accent-color:var(--verde)}
+#esito{padding:14px 16px;background:var(--riga);border-radius:6px}#esito:empty{display:none}
+#pronto pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;padding:16px;background:#fff;border:1.5px solid #6B8375;border-radius:6px;font:400 15px/1.5 var(--mono)}.azioni{display:flex;flex-wrap:wrap;gap:12px}small{font-size:15px;color:var(--soft)}
+
+#privacy .in{max-width:760px}#privacy dl{margin:20px 0 0}#privacy dt{font-weight:600;margin-top:14px}#privacy dd{margin:2px 0 0}#privacy .manca{background:var(--giallo);padding:0 4px}
+footer{background:var(--riga);padding-block:28px}
+.salta{position:absolute;left:16px;top:-80px;z-index:2;padding:12px 16px;background:var(--ink);color:#fff}.salta:focus{top:8px}
+.nota{color:inherit}.avviso{margin:0;padding:12px max(5vw,16px,calc(50% - 540px));max-width:none;background:var(--giallo);font-weight:600}
+.err{display:block;margin-top:6px;font-weight:600;color:#A3190B;font-size:16px}.err:empty{display:none}
+[aria-invalid=true]{border:2px solid #A3190B!important}.btn:disabled{background:#6B7F74;cursor:not-allowed}[hidden]{display:none!important}
+#modulo :focus-visible{outline-color:var(--ink)}#pronto:focus{outline:none}
+@media (forced-colors:active){.btn{border:2px solid}}
