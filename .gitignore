@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+*.csv
+*.xls
+*.xlsx
+*.pdf
+.DS_Store
+Thumbs.db
+desktop.ini
